@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --button-outline: rgba(57,255,20,0.15);
+  --badge-outline: rgba(57,255,20,0.08);
+  --opaque-button-border-intensity: -8;
+  --elevate-1: rgba(57,255,20,0.05);
+  --elevate-2: rgba(57,255,20,0.10);
+
+  --background: 120 100% 2%;
+  --foreground: 120 100% 65%;
+  --border: 120 80% 35% / 0.4;
+  --card: 120 100% 3%;
+  --card-foreground: 120 100% 65%;
+  --card-border: 120 80% 35% / 0.4;
+  --sidebar: 120 100% 2%;
+  --sidebar-foreground: 120 100% 65%;
+  --sidebar-border: 120 80% 35% / 0.3;
+  --sidebar-primary: 120 100% 55%;
+  --sidebar-primary-foreground: 120 100% 2%;
+  --sidebar-accent: 120 60% 20%;
+  --sidebar-accent-foreground: 120 100% 65%;
+  --sidebar-ring: 120 100% 55%;
+  --popover: 120 100% 3%;
+  --popover-foreground: 120 100% 65%;
+  --popover-border: 120 80% 35% / 0.4;
+  --primary: 120 100% 55%;
+  --primary-foreground: 120 100% 2%;
+  --secondary: 120 60% 15%;
+  --secondary-foreground: 120 100% 65%;
+  --muted: 120 50% 10%;
+  --muted-foreground: 120 60% 45%;
+  --accent: 120 80% 25%;
+  --accent-foreground: 120 100% 75%;
+  --destructive: 0 80% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 120 80% 35% / 0.4;
+  --ring: 120 100% 55%;
+  --chart-1: 120 100% 55%;
+  --chart-2: 120 80% 40%;
+  --chart-3: 120 60% 30%;
+  --chart-4: 90 80% 50%;
+  --chart-5: 150 80% 50%;
+
+  --app-font-sans: 'Courier New', Courier, monospace;
+  --app-font-serif: Georgia, serif;
+  --app-font-mono: 'Courier New', Courier, monospace;
+  --radius: 0.25rem;
+
+  --shadow-2xs: 0 0 0 1px rgba(57,255,20,0.1);
+  --shadow-xs: 0 0 8px rgba(57,255,20,0.15);
+  --shadow-sm: 0 0 12px rgba(57,255,20,0.2);
+  --shadow: 0 0 20px rgba(57,255,20,0.2);
+  --shadow-md: 0 0 30px rgba(57,255,20,0.25);
+  --shadow-lg: 0 0 40px rgba(57,255,20,0.3);
+  --shadow-xl: 0 0 60px rgba(57,255,20,0.35);
+  --shadow-2xl: 0 0 80px rgba(57,255,20,0.4);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --primary-border: hsl(var(--primary));
+  --secondary-border: hsl(var(--secondary));
+  --muted-border: hsl(var(--muted));
+  --accent-border: hsl(var(--accent));
+  --destructive-border: hsl(var(--destructive));
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-mono antialiased bg-background text-foreground;
+    margin: 0;
+    overflow: hidden;
+  }
+  html, body, #root {
+    height: 100%;
+  }
+}
