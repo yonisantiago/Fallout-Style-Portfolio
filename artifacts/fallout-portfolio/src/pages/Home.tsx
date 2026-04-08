@@ -402,9 +402,26 @@ export default function Home() {
             <HeroCanvas scrollY={scrollY} />
           </div>
 
-          <div style={{ position: "relative", zIndex: 10, textAlign: "center", padding: "2rem" }}>
+          <div
+            style={{
+              position: "relative",
+              zIndex: 10,
+              textAlign: "center",
+              padding: "2rem 2.5rem",
+              background: "var(--t-hero-backdrop)",
+              borderRadius: "6px",
+              backdropFilter: isDark ? "none" : "blur(2px)",
+            }}
+          >
             <div
-              style={{ fontSize: "11px", letterSpacing: "8px", opacity: 0.65, marginBottom: "1.5rem" }}
+              style={{
+                fontSize: "11px",
+                letterSpacing: "8px",
+                opacity: 0.65,
+                marginBottom: "1.5rem",
+                color: "var(--t-hero-text)",
+                textShadow: "var(--t-hero-text-shadow)",
+              }}
             >
               ◄ VAULT-TEC INDUSTRIES — TERMINAL SYSTEM 3.7.1 ►
             </div>
@@ -415,9 +432,10 @@ export default function Home() {
                 fontWeight: 900,
                 lineHeight: 0.95,
                 margin: 0,
-                color: "var(--t-primary)",
-                textShadow: "var(--t-glow-md), 0 0 70px var(--t-fill-15)",
+                color: "var(--t-hero-text)",
+                textShadow: "var(--t-hero-text-shadow)",
                 letterSpacing: "0.08em",
+                WebkitTextStroke: "var(--t-hero-stroke)",
               }}
             >
               <GlitchText text="JOHN" />
@@ -428,7 +446,15 @@ export default function Home() {
             </h1>
 
             <div
-              style={{ fontSize: "13px", letterSpacing: "5px", marginTop: "1.5rem", opacity: 0.75 }}
+              style={{
+                fontSize: "13px",
+                letterSpacing: "5px",
+                marginTop: "1.5rem",
+                opacity: isDark ? 0.75 : 1,
+                color: "var(--t-hero-text)",
+                fontWeight: 700,
+                textShadow: "var(--t-hero-text-shadow)",
+              }}
             >
               <TypewriterText
                 text="// SOFTWARE ENGINEER & DIGITAL WASTELAND ARCHITECT"
@@ -454,29 +480,26 @@ export default function Home() {
                   onClick={action}
                   style={{
                     padding: "12px 32px",
-                    background: solid ? "var(--t-fill-7)" : "transparent",
+                    background: solid ? "rgba(0,0,0,0.35)" : "rgba(0,0,0,0.2)",
                     border: solid
-                      ? "1px solid var(--t-primary)"
-                      : "1px solid var(--t-border-35)",
-                    color: solid ? "var(--t-primary)" : "var(--t-dim-65)",
+                      ? "1px solid var(--t-hero-text)"
+                      : "1px solid rgba(184,255,176,0.5)",
+                    color: "var(--t-hero-text)",
                     fontFamily: "inherit",
                     fontSize: "11px",
+                    fontWeight: 700,
                     letterSpacing: "4px",
                     cursor: "pointer",
-                    boxShadow: solid ? "var(--t-glow-xl)" : "none",
+                    textShadow: "var(--t-hero-text-shadow)",
                     transition: "all 0.2s",
                   }}
                   onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.background = "var(--t-fill-15)";
-                    (e.currentTarget as HTMLElement).style.color = "var(--t-primary)";
+                    (e.currentTarget as HTMLElement).style.background = "rgba(0,0,0,0.55)";
                   }}
                   onMouseLeave={(e) => {
                     (e.currentTarget as HTMLElement).style.background = solid
-                      ? "var(--t-fill-7)"
-                      : "transparent";
-                    (e.currentTarget as HTMLElement).style.color = solid
-                      ? "var(--t-primary)"
-                      : "var(--t-dim-65)";
+                      ? "rgba(0,0,0,0.35)"
+                      : "rgba(0,0,0,0.2)";
                   }}
                 >
                   {label}
