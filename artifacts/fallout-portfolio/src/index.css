@@ -119,3 +119,81 @@
     height: 100%;
   }
 }
+
+.pip-dark {
+  --t-primary: #39ff14;
+  --t-bg: #000a00;
+  --t-panel-bg: rgba(0,10,2,0.9);
+  --t-panel-bg2: rgba(0,10,2,0.85);
+  --t-panel-hover: rgba(0,15,3,0.95);
+  --t-nav-bg: rgba(0,10,0,0.9);
+  --t-border-70: rgba(57,255,20,0.7);
+  --t-border-50: rgba(57,255,20,0.5);
+  --t-border-35: rgba(57,255,20,0.35);
+  --t-border-30: rgba(57,255,20,0.3);
+  --t-border-25: rgba(57,255,20,0.25);
+  --t-border-20: rgba(57,255,20,0.2);
+  --t-border-15: rgba(57,255,20,0.15);
+  --t-border-10: rgba(57,255,20,0.1);
+  --t-fill-4: rgba(57,255,20,0.04);
+  --t-fill-5: rgba(57,255,20,0.05);
+  --t-fill-6: rgba(57,255,20,0.06);
+  --t-fill-7: rgba(57,255,20,0.07);
+  --t-fill-8: rgba(57,255,20,0.08);
+  --t-fill-14: rgba(57,255,20,0.14);
+  --t-fill-15: rgba(57,255,20,0.15);
+  --t-glow-sm: 0 0 8px #39ff14;
+  --t-glow-md: 0 0 20px rgba(57,255,20,0.5);
+  --t-glow-lg: 0 0 30px rgba(57,255,20,0.5);
+  --t-glow-xl: 0 0 30px rgba(57,255,20,0.15);
+  --t-panel-inset: inset 0 0 30px rgba(0,0,0,0.5);
+  --t-skillbar: linear-gradient(90deg, #004400, #39ff14);
+  --t-skillbar-glow: 0 0 8px #39ff14;
+  --t-scanlines: rgba(0,0,0,0.025);
+  --t-vignette: rgba(0,0,0,0.75);
+  --t-scrollbar-track: #000a00;
+  --t-scrollbar-thumb: rgba(57,255,20,0.35);
+  --t-placeholder: rgba(57,255,20,0.25);
+  --t-cursor: #39ff14;
+  --t-dim-65: rgba(57,255,20,0.65);
+  --t-dim-75: rgba(57,255,20,0.75);
+}
+
+.pip-light {
+  --t-primary: #1a5c00;
+  --t-bg: #e8f5e0;
+  --t-panel-bg: rgba(205,235,190,0.95);
+  --t-panel-bg2: rgba(205,235,190,0.9);
+  --t-panel-hover: rgba(190,228,175,0.98);
+  --t-nav-bg: rgba(210,240,196,0.97);
+  --t-border-70: rgba(26,92,0,0.7);
+  --t-border-50: rgba(26,92,0,0.5);
+  --t-border-35: rgba(26,92,0,0.35);
+  --t-border-30: rgba(26,92,0,0.3);
+  --t-border-25: rgba(26,92,0,0.25);
+  --t-border-20: rgba(26,92,0,0.2);
+  --t-border-15: rgba(26,92,0,0.15);
+  --t-border-10: rgba(26,92,0,0.1);
+  --t-fill-4: rgba(26,92,0,0.04);
+  --t-fill-5: rgba(26,92,0,0.05);
+  --t-fill-6: rgba(26,92,0,0.06);
+  --t-fill-7: rgba(26,92,0,0.07);
+  --t-fill-8: rgba(26,92,0,0.08);
+  --t-fill-14: rgba(26,92,0,0.14);
+  --t-fill-15: rgba(26,92,0,0.15);
+  --t-glow-sm: none;
+  --t-glow-md: none;
+  --t-glow-lg: none;
+  --t-glow-xl: none;
+  --t-panel-inset: inset 0 0 20px rgba(26,92,0,0.05);
+  --t-skillbar: linear-gradient(90deg, #0a3d00, #2e8b00);
+  --t-skillbar-glow: none;
+  --t-scanlines: rgba(26,92,0,0.025);
+  --t-vignette: rgba(0,30,0,0.35);
+  --t-scrollbar-track: #e8f5e0;
+  --t-scrollbar-thumb: rgba(26,92,0,0.35);
+  --t-placeholder: rgba(26,92,0,0.3);
+  --t-cursor: #1a5c00;
+  --t-dim-65: rgba(26,92,0,0.65);
+  --t-dim-75: rgba(26,92,0,0.75);
+}

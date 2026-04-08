@@ -61,7 +61,7 @@ function TypewriterText({ text, delay = 0 }: { text: string; delay?: number }) {
             display: "inline-block",
             width: "8px",
             height: "1em",
-            background: "#39ff14",
+            background: "var(--t-cursor)",
             marginLeft: "2px",
             verticalAlign: "text-bottom",
             animation: "blink 0.7s step-end infinite",
@@ -85,19 +85,19 @@ function PipBoyPanel({
     <div
       className={`relative ${className}`}
       style={{
-        border: "1px solid rgba(57,255,20,0.5)",
-        boxShadow: "0 0 20px rgba(57,255,20,0.1), inset 0 0 30px rgba(0,0,0,0.5)",
-        background: "rgba(0,10,2,0.9)",
+        border: "1px solid var(--t-border-50)",
+        boxShadow: "0 0 20px var(--t-border-10), var(--t-panel-inset)",
+        background: "var(--t-panel-bg)",
         borderRadius: "4px",
       }}
     >
       <div
         className="absolute -top-3 left-4 px-2 text-xs tracking-widest"
         style={{
-          color: "#39ff14",
+          color: "var(--t-primary)",
           fontFamily: "monospace",
-          background: "rgb(0,10,2)",
-          textShadow: "0 0 10px #39ff14",
+          background: "var(--t-panel-bg)",
+          textShadow: "var(--t-glow-sm)",
         }}
       >
         [ {title} ]
@@ -125,11 +125,11 @@ function SkillBar({
   return (
     <div className="mb-3">
       <div className="flex justify-between mb-1">
-        <span style={{ color: "#39ff14", fontFamily: "monospace", fontSize: "12px" }}>
+        <span style={{ color: "var(--t-primary)", fontFamily: "monospace", fontSize: "12px" }}>
           {skill}
         </span>
         <span
-          style={{ color: "#39ff14", fontFamily: "monospace", fontSize: "11px", opacity: 0.7 }}
+          style={{ color: "var(--t-primary)", fontFamily: "monospace", fontSize: "11px", opacity: 0.7 }}
         >
           {level}/100
         </span>
@@ -137,16 +137,16 @@ function SkillBar({
       <div
         className="w-full h-2 relative overflow-hidden"
         style={{
-          background: "rgba(57,255,20,0.1)",
-          border: "1px solid rgba(57,255,20,0.3)",
+          background: "var(--t-fill-8)",
+          border: "1px solid var(--t-border-30)",
         }}
       >
         <div
           className="h-full transition-all duration-1000"
           style={{
             width: `${width}%`,
-            background: "linear-gradient(90deg, #004400, #39ff14)",
-            boxShadow: "0 0 8px #39ff14",
+            background: "var(--t-skillbar)",
+            boxShadow: "var(--t-skillbar-glow)",
             transitionDelay: `${delay}ms`,
           }}
         />
@@ -157,7 +157,7 @@ function SkillBar({
             style={{
               left: `${(i + 1) * 5}%`,
               width: "1px",
-              background: "rgba(0,10,2,0.8)",
+              background: "var(--t-panel-bg)",
             }}
           />
         ))}
@@ -253,6 +253,7 @@ export default function Home() {
   const [navBlink, setNavBlink] = useState(true);
   const [contactForm, setContactForm] = useState({ name: "", email: "", msg: "" });
   const [sent, setSent] = useState(false);
+  const [isDark, setIsDark] = useState(true);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -274,13 +275,15 @@ export default function Home() {
 
   return (
     <div
+      className={isDark ? "pip-dark" : "pip-light"}
       style={{
-        background: "#000a00",
+        background: "var(--t-bg)",
         minHeight: "100vh",
-        color: "#39ff14",
+        color: "var(--t-primary)",
         fontFamily: "'Courier New', Courier, monospace",
         position: "relative",
         overflow: "hidden",
+        transition: "background 0.35s ease, color 0.35s ease",
       }}
     >
       {/* CRT Scanlines */}
@@ -288,8 +291,7 @@ export default function Home() {
         className="pointer-events-none fixed inset-0"
         style={{
           zIndex: 50,
-          backgroundImage:
-            "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.025) 2px, rgba(0,0,0,0.025) 4px)",
+          backgroundImage: `repeating-linear-gradient(0deg, transparent, transparent 2px, var(--t-scanlines) 2px, var(--t-scanlines) 4px)`,
         }}
       />
       {/* CRT Vignette */}
@@ -297,8 +299,7 @@ export default function Home() {
         className="pointer-events-none fixed inset-0"
         style={{
           zIndex: 40,
-          background:
-            "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.75) 100%)",
+          background: `radial-gradient(ellipse at center, transparent 55%, var(--t-vignette) 100%)`,
         }}
       />
 
@@ -306,24 +307,28 @@ export default function Home() {
       <nav
         className="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-8 py-3"
         style={{
-          background: "rgba(0,10,0,0.9)",
-          borderBottom: "1px solid rgba(57,255,20,0.25)",
+          background: "var(--t-nav-bg)",
+          borderBottom: "1px solid var(--t-border-25)",
           backdropFilter: "blur(6px)",
         }}
       >
         <div className="flex items-center gap-3">
           <div
             className="flex items-center justify-center w-8 h-8 rounded-full border-2 text-xs font-bold"
-            style={{ borderColor: "#39ff14", color: "#39ff14", boxShadow: "0 0 10px #39ff14" }}
+            style={{
+              borderColor: "var(--t-primary)",
+              color: "var(--t-primary)",
+              boxShadow: "var(--t-glow-sm)",
+            }}
           >
             13
           </div>
-          <span style={{ fontSize: "13px", letterSpacing: "4px", textShadow: "0 0 8px #39ff14" }}>
+          <span style={{ fontSize: "13px", letterSpacing: "4px", textShadow: "var(--t-glow-sm)" }}>
             VAULT-TEC PORTFOLIO
           </span>
           <span style={{ opacity: navBlink ? 1 : 0, transition: "none" }}>_</span>
         </div>
-        <div className="flex gap-6">
+        <div className="flex items-center gap-6">
           {["ABOUT", "SKILLS", "WORK", "BLOG", "CONTACT"].map((item) => (
             <button
               key={item}
@@ -331,26 +336,50 @@ export default function Home() {
               style={{
                 background: "none",
                 border: "none",
-                color: "#39ff14",
+                color: "var(--t-primary)",
                 fontFamily: "inherit",
                 fontSize: "11px",
                 letterSpacing: "4px",
                 cursor: "pointer",
-                textShadow: "0 0 8px #39ff14",
+                textShadow: "var(--t-glow-sm)",
                 padding: 0,
                 transition: "all 0.15s",
               }}
-              onMouseEnter={(e) =>
-                ((e.currentTarget as HTMLElement).style.textShadow =
-                  "0 0 20px #39ff14, 0 0 40px #39ff14")
-              }
-              onMouseLeave={(e) =>
-                ((e.currentTarget as HTMLElement).style.textShadow = "0 0 8px #39ff14")
-              }
             >
               {item}
             </button>
           ))}
+
+          {/* Theme Toggle */}
+          <button
+            onClick={() => setIsDark((d) => !d)}
+            title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+            style={{
+              background: "var(--t-fill-7)",
+              border: "1px solid var(--t-border-50)",
+              color: "var(--t-primary)",
+              fontFamily: "inherit",
+              fontSize: "10px",
+              letterSpacing: "2px",
+              cursor: "pointer",
+              padding: "4px 10px",
+              borderRadius: "2px",
+              transition: "all 0.2s",
+              boxShadow: "var(--t-glow-sm)",
+              display: "flex",
+              alignItems: "center",
+              gap: "5px",
+              whiteSpace: "nowrap",
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLElement).style.background = "var(--t-fill-15)";
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLElement).style.background = "var(--t-fill-7)";
+            }}
+          >
+            {isDark ? "◑ LIGHT" : "● DARK"}
+          </button>
         </div>
       </nav>
 
@@ -386,8 +415,8 @@ export default function Home() {
                 fontWeight: 900,
                 lineHeight: 0.95,
                 margin: 0,
-                color: "#39ff14",
-                textShadow: "0 0 30px #39ff14, 0 0 70px rgba(57,255,20,0.4)",
+                color: "var(--t-primary)",
+                textShadow: "var(--t-glow-md), 0 0 70px var(--t-fill-15)",
                 letterSpacing: "0.08em",
               }}
             >
@@ -425,35 +454,29 @@ export default function Home() {
                   onClick={action}
                   style={{
                     padding: "12px 32px",
-                    background: solid ? "rgba(57,255,20,0.07)" : "transparent",
+                    background: solid ? "var(--t-fill-7)" : "transparent",
                     border: solid
-                      ? "1px solid #39ff14"
-                      : "1px solid rgba(57,255,20,0.35)",
-                    color: solid ? "#39ff14" : "rgba(57,255,20,0.65)",
+                      ? "1px solid var(--t-primary)"
+                      : "1px solid var(--t-border-35)",
+                    color: solid ? "var(--t-primary)" : "var(--t-dim-65)",
                     fontFamily: "inherit",
                     fontSize: "11px",
                     letterSpacing: "4px",
                     cursor: "pointer",
-                    boxShadow: solid ? "0 0 15px rgba(57,255,20,0.25)" : "none",
+                    boxShadow: solid ? "var(--t-glow-xl)" : "none",
                     transition: "all 0.2s",
                   }}
                   onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.background =
-                      "rgba(57,255,20,0.15)";
-                    (e.currentTarget as HTMLElement).style.boxShadow =
-                      "0 0 30px rgba(57,255,20,0.5)";
-                    (e.currentTarget as HTMLElement).style.color = "#39ff14";
+                    (e.currentTarget as HTMLElement).style.background = "var(--t-fill-15)";
+                    (e.currentTarget as HTMLElement).style.color = "var(--t-primary)";
                   }}
                   onMouseLeave={(e) => {
                     (e.currentTarget as HTMLElement).style.background = solid
-                      ? "rgba(57,255,20,0.07)"
+                      ? "var(--t-fill-7)"
                       : "transparent";
-                    (e.currentTarget as HTMLElement).style.boxShadow = solid
-                      ? "0 0 15px rgba(57,255,20,0.25)"
-                      : "none";
                     (e.currentTarget as HTMLElement).style.color = solid
-                      ? "#39ff14"
-                      : "rgba(57,255,20,0.65)";
+                      ? "var(--t-primary)"
+                      : "var(--t-dim-65)";
                   }}
                 >
                   {label}
@@ -488,8 +511,7 @@ export default function Home() {
               fontSize: "2.5rem",
               fontWeight: 900,
               letterSpacing: "0.1em",
-              textShadow: "0 0 20px rgba(57,255,20,0.5)",
-              marginBottom: "3rem",
+              textShadow: "var(--t-glow-md)",
               margin: "0 0 3rem",
             }}
           >
@@ -511,11 +533,11 @@ export default function Home() {
                   style={{
                     width: "96px",
                     height: "96px",
-                    border: "2px solid #39ff14",
+                    border: "2px solid var(--t-primary)",
                     borderRadius: "50%",
                     flexShrink: 0,
-                    boxShadow: "0 0 20px rgba(57,255,20,0.35)",
-                    background: "rgba(57,255,20,0.08)",
+                    boxShadow: "var(--t-glow-xl)",
+                    background: "var(--t-fill-8)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -539,8 +561,7 @@ export default function Home() {
                         style={{
                           fontSize: label === "DESIGNATION" ? "16px" : "12px",
                           fontWeight: label === "DESIGNATION" ? "bold" : "normal",
-                          textShadow:
-                            label === "DESIGNATION" ? "0 0 10px #39ff14" : "none",
+                          textShadow: label === "DESIGNATION" ? "var(--t-glow-sm)" : "none",
                         }}
                       >
                         {value}
@@ -568,10 +589,10 @@ export default function Home() {
                       key={tag}
                       style={{
                         padding: "3px 10px",
-                        border: "1px solid rgba(57,255,20,0.35)",
+                        border: "1px solid var(--t-border-35)",
                         fontSize: "10px",
                         letterSpacing: "2px",
-                        color: "rgba(57,255,20,0.75)",
+                        color: "var(--t-dim-75)",
                       }}
                     >
                       {tag}
@@ -609,14 +630,14 @@ export default function Home() {
                         width: "52px",
                         height: "52px",
                         borderRadius: "50%",
-                        border: "2px solid #39ff14",
+                        border: "2px solid var(--t-primary)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
                         fontSize: "22px",
                         fontWeight: "bold",
-                        boxShadow: "0 0 15px rgba(57,255,20,0.35)",
-                        background: "rgba(57,255,20,0.05)",
+                        boxShadow: "var(--t-glow-xl)",
+                        background: "var(--t-fill-5)",
                       }}
                     >
                       {val}
@@ -640,7 +661,7 @@ export default function Home() {
               fontSize: "2.5rem",
               fontWeight: 900,
               letterSpacing: "0.1em",
-              textShadow: "0 0 20px rgba(57,255,20,0.5)",
+              textShadow: "var(--t-glow-md)",
               margin: "0 0 3rem",
             }}
           >
@@ -676,27 +697,20 @@ export default function Home() {
                     key={tech}
                     style={{
                       padding: "5px 14px",
-                      border: "1px solid rgba(57,255,20,0.35)",
+                      border: "1px solid var(--t-border-35)",
                       fontSize: "11px",
                       letterSpacing: "2px",
-                      background: "rgba(57,255,20,0.04)",
+                      background: "var(--t-fill-4)",
                       cursor: "default",
                       transition: "all 0.15s",
                     }}
                     onMouseEnter={(e) => {
-                      (e.currentTarget as HTMLElement).style.background =
-                        "rgba(57,255,20,0.15)";
-                      (e.currentTarget as HTMLElement).style.boxShadow =
-                        "0 0 14px rgba(57,255,20,0.3)";
-                      (e.currentTarget as HTMLElement).style.borderColor =
-                        "rgba(57,255,20,0.7)";
+                      (e.currentTarget as HTMLElement).style.background = "var(--t-fill-15)";
+                      (e.currentTarget as HTMLElement).style.borderColor = "var(--t-border-70)";
                     }}
                     onMouseLeave={(e) => {
-                      (e.currentTarget as HTMLElement).style.background =
-                        "rgba(57,255,20,0.04)";
-                      (e.currentTarget as HTMLElement).style.boxShadow = "none";
-                      (e.currentTarget as HTMLElement).style.borderColor =
-                        "rgba(57,255,20,0.35)";
+                      (e.currentTarget as HTMLElement).style.background = "var(--t-fill-4)";
+                      (e.currentTarget as HTMLElement).style.borderColor = "var(--t-border-35)";
                     }}
                   >
                     {tech}
@@ -717,7 +731,7 @@ export default function Home() {
               fontSize: "2.5rem",
               fontWeight: 900,
               letterSpacing: "0.1em",
-              textShadow: "0 0 20px rgba(57,255,20,0.5)",
+              textShadow: "var(--t-glow-md)",
               margin: "0 0 3rem",
             }}
           >
@@ -733,9 +747,9 @@ export default function Home() {
               >
                 <div
                   style={{
-                    border: "1px solid rgba(57,255,20,0.3)",
+                    border: "1px solid var(--t-border-30)",
                     padding: "1.5rem",
-                    background: "rgba(0,10,2,0.85)",
+                    background: "var(--t-panel-bg2)",
                     cursor: "pointer",
                     transition: "all 0.2s",
                     position: "relative",
@@ -745,15 +759,13 @@ export default function Home() {
                   }}
                   onMouseEnter={(e) => {
                     const el = e.currentTarget as HTMLElement;
-                    el.style.borderColor = "rgba(57,255,20,0.7)";
-                    el.style.boxShadow = "0 0 30px rgba(57,255,20,0.15)";
-                    el.style.background = "rgba(0,15,3,0.95)";
+                    el.style.borderColor = "var(--t-border-70)";
+                    el.style.background = "var(--t-panel-hover)";
                   }}
                   onMouseLeave={(e) => {
                     const el = e.currentTarget as HTMLElement;
-                    el.style.borderColor = "rgba(57,255,20,0.3)";
-                    el.style.boxShadow = "none";
-                    el.style.background = "rgba(0,10,2,0.85)";
+                    el.style.borderColor = "var(--t-border-30)";
+                    el.style.background = "var(--t-panel-bg2)";
                   }}
                 >
                   <div
@@ -772,8 +784,8 @@ export default function Home() {
                         fontSize: "9px",
                         letterSpacing: "2px",
                         padding: "2px 8px",
-                        border: "1px solid rgba(57,255,20,0.5)",
-                        color: p.status === "OPERATIONAL" ? "#39ff14" : "#88dd44",
+                        border: "1px solid var(--t-border-50)",
+                        color: "var(--t-primary)",
                       }}
                     >
                       ● {p.status}
@@ -786,8 +798,8 @@ export default function Home() {
                       fontWeight: "bold",
                       marginBottom: "0.75rem",
                       letterSpacing: "3px",
-                      textShadow: "0 0 10px rgba(57,255,20,0.4)",
-                      color: "#39ff14",
+                      textShadow: "var(--t-glow-xl)",
+                      color: "var(--t-primary)",
                     }}
                   >
                     {p.name}
@@ -799,7 +811,7 @@ export default function Home() {
                       lineHeight: 1.7,
                       opacity: 0.7,
                       marginBottom: "1rem",
-                      color: "#39ff14",
+                      color: "var(--t-primary)",
                     }}
                   >
                     {p.desc}
@@ -812,10 +824,10 @@ export default function Home() {
                         style={{
                           fontSize: "10px",
                           padding: "2px 8px",
-                          background: "rgba(57,255,20,0.08)",
-                          border: "1px solid rgba(57,255,20,0.2)",
+                          background: "var(--t-fill-8)",
+                          border: "1px solid var(--t-border-20)",
                           letterSpacing: "1px",
-                          color: "#39ff14",
+                          color: "var(--t-primary)",
                         }}
                       >
                         {t}
@@ -831,7 +843,7 @@ export default function Home() {
                       fontSize: "10px",
                       opacity: 0.35,
                       letterSpacing: "2px",
-                      color: "#39ff14",
+                      color: "var(--t-primary)",
                     }}
                   >
                     {p.year}
@@ -852,7 +864,7 @@ export default function Home() {
               fontSize: "2.5rem",
               fontWeight: 900,
               letterSpacing: "0.1em",
-              textShadow: "0 0 20px rgba(57,255,20,0.5)",
+              textShadow: "var(--t-glow-md)",
               margin: "0 0 3rem",
             }}
           >
@@ -879,7 +891,7 @@ export default function Home() {
                         opacity: 0.5,
                         letterSpacing: "1px",
                         lineHeight: 1.6,
-                        color: "#39ff14",
+                        color: "var(--t-primary)",
                       }}
                     >
                       {post.date}
@@ -892,18 +904,10 @@ export default function Home() {
                           fontWeight: "bold",
                           letterSpacing: "2px",
                           marginBottom: "0.4rem",
-                          color: "#39ff14",
-                          textShadow: "0 0 8px rgba(57,255,20,0.3)",
+                          color: "var(--t-primary)",
+                          textShadow: "var(--t-glow-xl)",
                           transition: "text-shadow 0.2s",
                         }}
-                        onMouseEnter={(e) =>
-                          ((e.currentTarget as HTMLElement).style.textShadow =
-                            "0 0 20px rgba(57,255,20,0.7)")
-                        }
-                        onMouseLeave={(e) =>
-                          ((e.currentTarget as HTMLElement).style.textShadow =
-                            "0 0 8px rgba(57,255,20,0.3)")
-                        }
                       >
                         {post.title}
                       </h3>
@@ -913,7 +917,7 @@ export default function Home() {
                           lineHeight: 1.75,
                           opacity: 0.7,
                           marginBottom: "0.75rem",
-                          color: "#39ff14",
+                          color: "var(--t-primary)",
                         }}
                       >
                         {post.excerpt}
@@ -925,10 +929,10 @@ export default function Home() {
                             style={{
                               fontSize: "9px",
                               padding: "2px 8px",
-                              border: "1px solid rgba(57,255,20,0.3)",
+                              border: "1px solid var(--t-border-30)",
                               letterSpacing: "2px",
                               opacity: 0.65,
-                              color: "#39ff14",
+                              color: "var(--t-primary)",
                             }}
                           >
                             {tag}
@@ -943,7 +947,7 @@ export default function Home() {
                         alignSelf: "center",
                         fontSize: "20px",
                         opacity: 0.4,
-                        color: "#39ff14",
+                        color: "var(--t-primary)",
                       }}
                     >
                       ►
@@ -965,7 +969,7 @@ export default function Home() {
               fontSize: "2.5rem",
               fontWeight: 900,
               letterSpacing: "0.1em",
-              textShadow: "0 0 20px rgba(57,255,20,0.5)",
+              textShadow: "var(--t-glow-md)",
               margin: "0 0 3rem",
             }}
           >
@@ -986,7 +990,7 @@ export default function Home() {
                   style={{
                     fontSize: "14px",
                     letterSpacing: "5px",
-                    textShadow: "0 0 20px #39ff14",
+                    textShadow: "var(--t-glow-md)",
                     marginBottom: "0.5rem",
                   }}
                 >
@@ -1001,8 +1005,8 @@ export default function Home() {
                     marginTop: "1.5rem",
                     padding: "8px 24px",
                     background: "transparent",
-                    border: "1px solid rgba(57,255,20,0.4)",
-                    color: "rgba(57,255,20,0.65)",
+                    border: "1px solid var(--t-border-35)",
+                    color: "var(--t-dim-65)",
                     fontFamily: "inherit",
                     fontSize: "11px",
                     letterSpacing: "3px",
@@ -1039,9 +1043,9 @@ export default function Home() {
                       placeholder={placeholder}
                       style={{
                         width: "100%",
-                        background: "rgba(57,255,20,0.04)",
-                        border: "1px solid rgba(57,255,20,0.35)",
-                        color: "#39ff14",
+                        background: "var(--t-fill-4)",
+                        border: "1px solid var(--t-border-35)",
+                        color: "var(--t-primary)",
                         fontFamily: "inherit",
                         fontSize: "13px",
                         padding: "10px 14px",
@@ -1050,12 +1054,10 @@ export default function Home() {
                         transition: "border-color 0.2s",
                       }}
                       onFocus={(e) =>
-                        ((e.target as HTMLInputElement).style.borderColor =
-                          "rgba(57,255,20,0.8)")
+                        ((e.target as HTMLInputElement).style.borderColor = "var(--t-border-70)")
                       }
                       onBlur={(e) =>
-                        ((e.target as HTMLInputElement).style.borderColor =
-                          "rgba(57,255,20,0.35)")
+                        ((e.target as HTMLInputElement).style.borderColor = "var(--t-border-35)")
                       }
                     />
                   </div>
@@ -1080,9 +1082,9 @@ export default function Home() {
                     rows={5}
                     style={{
                       width: "100%",
-                      background: "rgba(57,255,20,0.04)",
-                      border: "1px solid rgba(57,255,20,0.35)",
-                      color: "#39ff14",
+                      background: "var(--t-fill-4)",
+                      border: "1px solid var(--t-border-35)",
+                      color: "var(--t-primary)",
                       fontFamily: "inherit",
                       fontSize: "13px",
                       padding: "10px 14px",
@@ -1091,12 +1093,10 @@ export default function Home() {
                       boxSizing: "border-box",
                     }}
                     onFocus={(e) =>
-                      ((e.target as HTMLTextAreaElement).style.borderColor =
-                        "rgba(57,255,20,0.8)")
+                      ((e.target as HTMLTextAreaElement).style.borderColor = "var(--t-border-70)")
                     }
                     onBlur={(e) =>
-                      ((e.target as HTMLTextAreaElement).style.borderColor =
-                        "rgba(57,255,20,0.35)")
+                      ((e.target as HTMLTextAreaElement).style.borderColor = "var(--t-border-35)")
                     }
                   />
                 </div>
@@ -1106,27 +1106,21 @@ export default function Home() {
                   style={{
                     width: "100%",
                     padding: "14px",
-                    background: "rgba(57,255,20,0.06)",
-                    border: "1px solid #39ff14",
-                    color: "#39ff14",
+                    background: "var(--t-fill-6)",
+                    border: "1px solid var(--t-primary)",
+                    color: "var(--t-primary)",
                     fontFamily: "inherit",
                     fontSize: "11px",
                     letterSpacing: "6px",
                     cursor: "pointer",
-                    boxShadow: "0 0 15px rgba(57,255,20,0.15)",
+                    boxShadow: "var(--t-glow-xl)",
                     transition: "all 0.2s",
                   }}
                   onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.background =
-                      "rgba(57,255,20,0.14)";
-                    (e.currentTarget as HTMLElement).style.boxShadow =
-                      "0 0 30px rgba(57,255,20,0.4)";
+                    (e.currentTarget as HTMLElement).style.background = "var(--t-fill-14)";
                   }}
                   onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.background =
-                      "rgba(57,255,20,0.06)";
-                    (e.currentTarget as HTMLElement).style.boxShadow =
-                      "0 0 15px rgba(57,255,20,0.15)";
+                    (e.currentTarget as HTMLElement).style.background = "var(--t-fill-6)";
                   }}
                 >
                   ► SEND TRANSMISSION
@@ -1136,7 +1130,7 @@ export default function Home() {
                   style={{
                     marginTop: "2rem",
                     paddingTop: "1.5rem",
-                    borderTop: "1px solid rgba(57,255,20,0.15)",
+                    borderTop: "1px solid var(--t-border-15)",
                     display: "flex",
                     justifyContent: "space-around",
                     flexWrap: "wrap",
@@ -1172,7 +1166,7 @@ export default function Home() {
         <footer
           style={{
             padding: "2rem 4rem",
-            borderTop: "1px solid rgba(57,255,20,0.15)",
+            borderTop: "1px solid var(--t-border-15)",
             textAlign: "center",
             fontSize: "10px",
             opacity: 0.4,
@@ -1194,10 +1188,14 @@ export default function Home() {
           50% { opacity: 0; }
         }
         *, *::before, *::after { box-sizing: border-box; }
-        ::-webkit-scrollbar { width: 5px; }
-        ::-webkit-scrollbar-track { background: #000a00; }
-        ::-webkit-scrollbar-thumb { background: rgba(57,255,20,0.35); border-radius: 3px; }
-        input::placeholder, textarea::placeholder { color: rgba(57,255,20,0.25); }
+        .pip-dark ::-webkit-scrollbar { width: 5px; }
+        .pip-dark ::-webkit-scrollbar-track { background: #000a00; }
+        .pip-dark ::-webkit-scrollbar-thumb { background: rgba(57,255,20,0.35); border-radius: 3px; }
+        .pip-light ::-webkit-scrollbar { width: 5px; }
+        .pip-light ::-webkit-scrollbar-track { background: #e8f5e0; }
+        .pip-light ::-webkit-scrollbar-thumb { background: rgba(26,92,0,0.35); border-radius: 3px; }
+        .pip-dark input::placeholder, .pip-dark textarea::placeholder { color: rgba(57,255,20,0.25); }
+        .pip-light input::placeholder, .pip-light textarea::placeholder { color: rgba(26,92,0,0.3); }
         body { margin: 0; overflow: hidden; }
       `}</style>
     </div>
